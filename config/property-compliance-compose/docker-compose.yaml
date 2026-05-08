@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: simple-web-app
+    environment:
+      POSTGRES_DB: property_compliance_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - property-compliance-postgress-data:/var/lib/postgresql/data
+
+volumes:
+  property-compliance-postgress-data:
